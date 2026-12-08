@@ -570,10 +570,10 @@ export default function Mascot({
         <div
           className={`relative rounded-2xl border-2 px-3.5 py-2.5 text-sm font-bold leading-snug shadow-sm ${
             isEncouraging
-              ? 'border-sky-200 bg-sky-50 text-slate-800'
+              ? 'border-sky-200 bg-sky-50 text-slate-800 dark:border-sky-500/40 dark:bg-sky-950/60 dark:text-sky-100'
               : isStreak || isHyped
-                ? 'border-amber-300 bg-amber-50 text-slate-900'
-                : 'border-slate-200 bg-white text-slate-800'
+                ? 'border-amber-300 bg-amber-50 text-slate-900 dark:border-amber-400/50 dark:bg-amber-950/50 dark:text-amber-100'
+                : 'border-slate-200 bg-white text-slate-800 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100'
           }`}
         >
           {message}

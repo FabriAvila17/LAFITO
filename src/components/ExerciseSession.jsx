@@ -251,7 +251,7 @@ export default function ExerciseSession({ level, muted, onExit, onComplete, onTr
           type="button"
           onClick={onExit}
           aria-label="Salir al mapa"
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border-2 border-slate-200 border-b-4 bg-white text-slate-500 transition hover:bg-slate-50 hover:text-slate-800 active:translate-y-0.5 active:border-b-2"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border-2 border-slate-200 border-b-4 bg-white text-slate-500 transition hover:bg-slate-50 hover:text-slate-800 active:translate-y-0.5 active:border-b-2 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
         >
           <X className="h-5 w-5" />
         </button>
@@ -269,7 +269,7 @@ export default function ExerciseSession({ level, muted, onExit, onComplete, onTr
               </span>
             )}
           </div>
-          <div className="h-4 w-full overflow-hidden rounded-full bg-slate-200 p-0.5">
+          <div className="h-4 w-full overflow-hidden rounded-full bg-slate-200 p-0.5 dark:bg-slate-800">
             <div
               className="h-full rounded-full bg-[#58CC02] transition-all duration-300"
               style={{ width: `${Math.max(8, progressPercent)}%` }}
@@ -281,7 +281,7 @@ export default function ExerciseSession({ level, muted, onExit, onComplete, onTr
         <button
           type="button"
           onClick={() => setShowFormulas(true)}
-          className="flex h-10 shrink-0 items-center gap-1.5 rounded-2xl border-2 border-sky-200 border-b-4 bg-sky-50 px-3 text-xs font-black text-[#0369A1] transition-all hover:bg-sky-100 active:translate-y-0.5 active:border-b-2"
+          className="flex h-10 shrink-0 items-center gap-1.5 rounded-2xl border-2 border-sky-200 border-b-4 bg-sky-50 px-3 text-xs font-black text-[#0369A1] transition-all hover:bg-sky-100 active:translate-y-0.5 active:border-b-2 dark:border-sky-500/40 dark:bg-sky-950/60 dark:text-[#1CB0F6] dark:hover:bg-sky-900/60"
         >
           <BookOpen className="h-4 w-4 text-[#1CB0F6]" />
           <span className="hidden sm:inline">Fórmulas</span>
@@ -290,22 +290,22 @@ export default function ExerciseSession({ level, muted, onExit, onComplete, onTr
 
       {/* Question Card */}
       <section
-        className={`rounded-3xl border-2 border-slate-200 bg-white p-4 shadow-sm sm:p-6 ${
+        className={`rounded-3xl border-2 border-slate-200 bg-white p-4 shadow-sm dark:border-slate-700 dark:bg-slate-900 sm:p-6 ${
           shakeCard ? 'animate-shake-x' : ''
         }`}
       >
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-[11px] font-black uppercase tracking-wider text-slate-600">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-[11px] font-black uppercase tracking-wider text-slate-600 dark:bg-slate-800 dark:text-slate-300">
             {isNumeric ? 'Respuesta Numérica' : 'Opción Múltiple'}
           </span>
           {attemptsUsed === 1 && phase !== 'correct' && (
-            <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-black text-amber-800">
+            <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-black text-amber-800 dark:bg-amber-950 dark:text-amber-300">
               Último intento
             </span>
           )}
         </div>
 
-        <h1 className="text-base font-black leading-snug text-slate-900 sm:text-xl">
+        <h1 className="text-base font-black leading-snug text-slate-900 dark:text-slate-100 sm:text-xl">
           {exercise.prompt}
         </h1>
 
@@ -334,7 +334,7 @@ export default function ExerciseSession({ level, muted, onExit, onComplete, onTr
                   disabled={phase === 'correct' || phase === 'revealed' || phase === 'hint-retry'}
                   placeholder={exercise.placeholder || 'Escribe tu resultado...'}
                   aria-label="Respuesta numérica"
-                  className="flex-1 rounded-2xl border-2 border-slate-300 bg-slate-50 px-4 py-3.5 text-lg font-black text-slate-900 outline-none transition focus:border-[#1CB0F6] focus:bg-white disabled:opacity-60"
+                  className="flex-1 rounded-2xl border-2 border-slate-300 bg-slate-50 px-4 py-3.5 text-lg font-black text-slate-900 outline-none transition focus:border-[#1CB0F6] focus:bg-white disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:focus:bg-slate-800"
                 />
 
                 <select
@@ -348,7 +348,7 @@ export default function ExerciseSession({ level, muted, onExit, onComplete, onTr
                   }}
                   disabled={phase === 'correct' || phase === 'revealed' || phase === 'hint-retry'}
                   aria-label="Unidad de medida"
-                  className="rounded-2xl border-2 border-slate-300 bg-white px-4 py-3.5 text-base font-black text-slate-800 outline-none transition focus:border-[#1CB0F6] disabled:opacity-60 sm:w-32"
+                  className="rounded-2xl border-2 border-slate-300 bg-white px-4 py-3.5 text-base font-black text-slate-800 outline-none transition focus:border-[#1CB0F6] disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 sm:w-32"
                 >
                   {unitOptions.map((u) => (
                     <option key={u} value={u}>
@@ -371,17 +371,17 @@ export default function ExerciseSession({ level, muted, onExit, onComplete, onTr
                 const isRightOption = opt.id === exercise.correctOptionId;
 
                 let cardStyle =
-                  'border-slate-200 border-b-4 bg-white text-slate-800 hover:border-sky-300 hover:bg-sky-50/40';
+                  'border-slate-200 border-b-4 bg-white text-slate-800 hover:border-sky-300 hover:bg-sky-50/40 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-100 dark:hover:border-sky-500/60 dark:hover:bg-slate-800';
                 if (isFinished) {
                   if (isRightOption) {
-                    cardStyle = 'border-[#46A302] border-b-4 bg-emerald-50 text-emerald-900';
+                    cardStyle = 'border-[#46A302] border-b-4 bg-emerald-50 text-emerald-900 dark:border-[#58CC02] dark:bg-emerald-950/60 dark:text-emerald-200';
                   } else if (isSelected) {
-                    cardStyle = 'border-[#D93636] border-b-4 bg-rose-50 text-rose-900';
+                    cardStyle = 'border-[#D93636] border-b-4 bg-rose-50 text-rose-900 dark:border-[#FF4B4B] dark:bg-rose-950/60 dark:text-rose-200';
                   } else {
-                    cardStyle = 'border-slate-200 bg-slate-50 text-slate-400 opacity-70';
+                    cardStyle = 'border-slate-200 bg-slate-50 text-slate-400 opacity-70 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-500';
                   }
                 } else if (isSelected) {
-                  cardStyle = 'border-[#1899D6] border-b-4 bg-sky-50 text-[#0369A1]';
+                  cardStyle = 'border-[#1899D6] border-b-4 bg-sky-50 text-[#0369A1] dark:border-[#1CB0F6] dark:bg-sky-950/70 dark:text-sky-200';
                 }
 
                 return (
@@ -399,7 +399,7 @@ export default function ExerciseSession({ level, muted, onExit, onComplete, onTr
                       className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-xl border-2 text-xs font-black ${
                         isSelected
                           ? 'border-[#1CB0F6] bg-[#1CB0F6] text-white'
-                          : 'border-slate-200 bg-slate-100 text-slate-600'
+                          : 'border-slate-200 bg-slate-100 text-slate-600 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-200'
                       }`}
                     >
                       {letter}
@@ -430,10 +430,10 @@ export default function ExerciseSession({ level, muted, onExit, onComplete, onTr
           aria-live="polite"
           className={`animate-pop-in mt-4 rounded-3xl border-2 p-4 shadow-md sm:p-5 ${
             phase === 'correct'
-              ? 'border-emerald-300 bg-emerald-50'
+              ? 'border-emerald-300 bg-emerald-50 dark:border-emerald-500/50 dark:bg-emerald-950/40'
               : phase === 'unit-warning'
-                ? 'border-amber-300 bg-amber-50'
-                : 'border-rose-300 bg-rose-50'
+                ? 'border-amber-300 bg-amber-50 dark:border-amber-500/50 dark:bg-amber-950/40'
+                : 'border-rose-300 bg-rose-50 dark:border-rose-500/50 dark:bg-rose-950/40'
           }`}
         >
           <div className="flex items-start gap-3">
@@ -449,10 +449,10 @@ export default function ExerciseSession({ level, muted, onExit, onComplete, onTr
               <h2
                 className={`text-base font-black sm:text-lg ${
                   phase === 'correct'
-                    ? 'text-emerald-800'
+                    ? 'text-emerald-800 dark:text-emerald-300'
                     : phase === 'unit-warning'
-                      ? 'text-amber-900'
-                      : 'text-rose-800'
+                      ? 'text-amber-900 dark:text-amber-300'
+                      : 'text-rose-800 dark:text-rose-300'
                 }`}
               >
                 {phase === 'correct'
@@ -484,14 +484,14 @@ export default function ExerciseSession({ level, muted, onExit, onComplete, onTr
 
           {/* Step-by-step procedure block once solved or revealed */}
           {(phase === 'correct' || phase === 'revealed') && (
-            <div className="mt-4 rounded-2xl border-2 border-white/80 bg-white p-4 shadow-2xs">
-              <h3 className="text-xs font-black uppercase tracking-wider text-slate-500">
+            <div className="mt-4 rounded-2xl border-2 border-white/80 bg-white p-4 shadow-2xs dark:border-slate-700 dark:bg-slate-900">
+              <h3 className="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 Procedimiento paso a paso
               </h3>
               <ol className="mt-2.5 space-y-2">
                 {exercise.steps.map((step, i) => (
-                  <li key={i} className="flex items-start gap-2 text-sm font-semibold text-slate-700">
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-sky-100 text-[11px] font-black text-[#0369A1]">
+                  <li key={i} className="flex items-start gap-2 text-sm font-semibold text-slate-700 dark:text-slate-200">
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-sky-100 text-[11px] font-black text-[#0369A1] dark:bg-sky-950 dark:text-[#1CB0F6]">
                       {i + 1}
                     </span>
                     <span>{step}</span>
@@ -508,7 +508,7 @@ export default function ExerciseSession({ level, muted, onExit, onComplete, onTr
                 <button
                   type="button"
                   onClick={handleRevealSolution}
-                  className="rounded-2xl border-2 border-slate-200 border-b-4 bg-white px-4 py-3 text-sm font-extrabold text-slate-600 transition hover:bg-slate-50 active:translate-y-0.5 active:border-b-2"
+                  className="rounded-2xl border-2 border-slate-200 border-b-4 bg-white px-4 py-3 text-sm font-extrabold text-slate-600 transition hover:bg-slate-50 active:translate-y-0.5 active:border-b-2 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
                 >
                   Ver solución
                 </button>

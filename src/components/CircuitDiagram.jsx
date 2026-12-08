@@ -21,7 +21,7 @@ export default function CircuitDiagram({ diagram, compact = false }) {
 
   return (
     <div
-      className={`w-full rounded-2xl border-2 border-slate-200 bg-white shadow-sm ${
+      className={`w-full rounded-2xl border-2 border-slate-200 bg-white shadow-sm dark:border-sky-500/40 dark:bg-slate-100 dark:shadow-[0_0_24px_rgba(28,176,246,0.12)] ${
         compact ? 'p-2 sm:p-3' : 'p-3 sm:p-4'
       }`}
     >

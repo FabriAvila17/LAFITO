@@ -17,19 +17,19 @@ export default function FormulaModal({ level, onClose }) {
       onClick={onClose}
     >
       <div
-        className="animate-pop-in max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-3xl border-2 border-slate-200 bg-white p-5 shadow-2xl sm:p-6"
+        className="animate-pop-in max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-3xl border-2 border-slate-200 bg-white p-5 shadow-2xl dark:border-slate-700 dark:bg-slate-900 sm:p-6"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-sky-100 text-[#1CB0F6]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-sky-100 text-[#1CB0F6] dark:bg-sky-950">
               <BookOpen className="h-5 w-5" />
             </div>
             <div>
               <p className="text-xs font-black uppercase tracking-wider text-slate-400">
                 Fórmulas del Nivel {level.id}
               </p>
-              <h2 id="formula-modal-title" className="text-lg font-black text-slate-900">
+              <h2 id="formula-modal-title" className="text-lg font-black text-slate-900 dark:text-slate-100">
                 {level.title}
               </h2>
             </div>
@@ -38,7 +38,7 @@ export default function FormulaModal({ level, onClose }) {
             type="button"
             onClick={onClose}
             aria-label="Cerrar fórmulas"
-            className="flex h-9 w-9 items-center justify-center rounded-xl border-2 border-slate-200 text-slate-500 transition hover:bg-slate-100 hover:text-slate-800"
+            className="flex h-9 w-9 items-center justify-center rounded-xl border-2 border-slate-200 text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
           >
             <X className="h-5 w-5" />
           </button>
@@ -48,22 +48,22 @@ export default function FormulaModal({ level, onClose }) {
           {level.theory.formulas.map((f) => (
             <div
               key={f.symbol}
-              className="rounded-2xl border-2 border-slate-200 bg-slate-50 p-3.5"
+              className="rounded-2xl border-2 border-slate-200 bg-slate-50 p-3.5 dark:border-slate-700 dark:bg-slate-800/80"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="rounded-xl bg-white px-3 py-1 text-base font-black text-[#0369A1] shadow-xs ring-1 ring-sky-200">
+                <span className="rounded-xl bg-white px-3 py-1 text-base font-black text-[#0369A1] shadow-xs ring-1 ring-sky-200 dark:bg-slate-900 dark:text-[#1CB0F6] dark:ring-sky-500/40">
                   {f.symbol}
                 </span>
-                <span className="text-xs font-extrabold uppercase tracking-wide text-slate-500">
+                <span className="text-xs font-extrabold uppercase tracking-wide text-slate-500 dark:text-slate-400">
                   {f.expression}
                 </span>
               </div>
-              <p className="mt-2 text-sm font-semibold text-slate-600">{f.description}</p>
+              <p className="mt-2 text-sm font-semibold text-slate-600 dark:text-slate-300">{f.description}</p>
             </div>
           ))}
         </div>
 
-        <div className="mt-4 rounded-2xl border-2 border-amber-200 bg-amber-50/70 p-3">
+        <div className="mt-4 rounded-2xl border-2 border-amber-200 bg-amber-50/70 p-3 dark:border-amber-400/40 dark:bg-amber-950/30">
           <Mascot mood="thinking" size="sm" message={level.theory.mascotTip} />
         </div>
 

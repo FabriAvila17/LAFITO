@@ -1,8 +1,11 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import CertificateModal from './components/CertificateModal.jsx';
 import ExerciseSession from './components/ExerciseSession.jsx';
+import FormulaSheetModal from './components/FormulaSheetModal.jsx';
 import LearningPath from './components/LearningPath.jsx';
 import LevelComplete from './components/LevelComplete.jsx';
 import MascotTakeover from './components/MascotTakeover.jsx';
+import OhmSimulatorModal from './components/OhmSimulatorModal.jsx';
 import TheoryScreen from './components/TheoryScreen.jsx';
 import TopBar from './components/TopBar.jsx';
 import { ALL_LEVELS, UNITS, getLevelById } from './data/curriculum.js';
@@ -13,6 +16,16 @@ import {
   resetProgress,
   saveProgress,
 } from './utils/storage.js';
+
+const THEME_STORAGE_KEY = 'voltquest_theme';
+
+function loadInitialTheme() {
+  try {
+    return window.localStorage.getItem(THEME_STORAGE_KEY) === 'dark';
+  } catch {
+    return false;
+  }
+}
 
 function createWelcomeEvent() {
   return {
@@ -29,11 +42,16 @@ function createWelcomeEvent() {
 
 export default function App() {
   const [progress, setProgress] = useState(() => loadProgress());
+  const [isDark, setIsDark] = useState(() => loadInitialTheme());
   // view: 'map' | 'theory' | 'exercise' | 'complete'
   const [view, setView] = useState('map');
   const [activeLevelId, setActiveLevelId] = useState(1);
   const [sessionKey, setSessionKey] = useState(0);
   const [lastResult, setLastResult] = useState(null);
+
+  const [showSimulator, setShowSimulator] = useState(false);
+  const [showFormulaSheet, setShowFormulaSheet] = useState(false);
+  const [showCertificate, setShowCertificate] = useState(false);
 
   const [takeoverQueue, setTakeoverQueue] = useState([]);
   const [pendingCompleteView, setPendingCompleteView] = useState(false);
@@ -43,6 +61,15 @@ export default function App() {
   useEffect(() => {
     saveProgress(progress);
   }, [progress]);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', isDark);
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, isDark ? 'dark' : 'light');
+    } catch {
+      // Ignore storage errors
+    }
+  }, [isDark]);
 
   const enqueueTakeovers = useCallback((events) => {
     const list = Array.isArray(events) ? events : [events];
@@ -80,6 +107,17 @@ export default function App() {
   }, []);
 
   const activeLevel = getLevelById(activeLevelId);
+  const completedLevels = ALL_LEVELS.map((l) => progress.levels?.[l.id]).filter(
+    (l) => l?.completed
+  );
+  const completedCount = completedLevels.length;
+  const allCompleted = completedCount === ALL_LEVELS.length;
+  const averageAccuracy =
+    completedCount > 0
+      ? Math.round(
+          completedLevels.reduce((sum, l) => sum + (l.bestAccuracy ?? 0), 0) / completedCount
+        )
+      : 0;
 
   const handleSelectLevel = (levelId) => {
     playClickSound(progress.muted);
@@ -187,10 +225,16 @@ export default function App() {
     setProgress((prev) => ({ ...prev, muted: !prev.muted }));
   };
 
+  const handleToggleTheme = () => {
+    playClickSound(progress.muted);
+    setIsDark((prev) => !prev);
+  };
+
   const handleResetProgress = () => {
     const fresh = resetProgress();
     setProgress(fresh);
     setPendingCompleteView(false);
+    setShowCertificate(false);
     setView('map');
     eventCounterRef.current += 1;
     setTakeoverQueue([
@@ -202,19 +246,36 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F9FC] text-[#1E293B]">
+    <div className="min-h-screen bg-[#F7F9FC] text-[#1E293B] transition-colors duration-200 dark:bg-slate-950 dark:text-slate-100">
       <TopBar
         xp={progress.xp}
         streak={progress.streak}
         muted={progress.muted}
+        isDark={isDark}
         onToggleMute={handleToggleMute}
+        onToggleTheme={handleToggleTheme}
+        onOpenSimulator={() => {
+          playClickSound(progress.muted);
+          setShowSimulator(true);
+        }}
+        onOpenFormulaSheet={() => {
+          playClickSound(progress.muted);
+          setShowFormulaSheet(true);
+        }}
         onResetProgress={handleResetProgress}
         onGoHome={handleGoMap}
         showHomeLink={view !== 'map'}
       />
 
       {view === 'map' && (
-        <LearningPath progress={progress} onSelectLevel={handleSelectLevel} />
+        <LearningPath
+          progress={progress}
+          onSelectLevel={handleSelectLevel}
+          onOpenCertificate={() => {
+            playClickSound(progress.muted);
+            setShowCertificate(true);
+          }}
+        />
       )}
 
       {view === 'theory' && (
@@ -240,10 +301,27 @@ export default function App() {
         <LevelComplete
           level={activeLevel}
           result={lastResult}
+          allCompleted={allCompleted}
+          onOpenCertificate={() => {
+            playClickSound(progress.muted);
+            setShowCertificate(true);
+          }}
           onReplay={handleReplay}
           onBackToMap={handleGoMap}
         />
       )}
+
+      <OhmSimulatorModal open={showSimulator} onClose={() => setShowSimulator(false)} />
+
+      <FormulaSheetModal open={showFormulaSheet} onClose={() => setShowFormulaSheet(false)} />
+
+      <CertificateModal
+        open={showCertificate}
+        onClose={() => setShowCertificate(false)}
+        xp={progress.xp}
+        averageAccuracy={averageAccuracy}
+        completedCount={completedCount}
+      />
 
       <MascotTakeover
         event={takeoverQueue[0] || null}
