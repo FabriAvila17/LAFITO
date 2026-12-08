@@ -111,3 +111,77 @@ export function playLevelCompleteSound(muted) {
     // Ignore
   }
 }
+
+/**
+ * Distinct synthesized audio effects for full-screen Voltio takeovers.
+ */
+export function playTakeoverSound(type, muted) {
+  if (muted) return;
+  try {
+    switch (type) {
+      case 'welcome':
+        playTone({ freq: 523.25, startOffset: 0, duration: 0.12, type: 'triangle', volume: 0.13 });
+        playTone({ freq: 659.25, startOffset: 0.09, duration: 0.12, type: 'triangle', volume: 0.13 });
+        playTone({ freq: 783.99, startOffset: 0.18, duration: 0.14, type: 'sine', volume: 0.14 });
+        playTone({ freq: 1046.5, startOffset: 0.27, duration: 0.28, type: 'sine', volume: 0.15 });
+        break;
+
+      case 'hyped':
+        playTone({ freq: 587.33, startOffset: 0, duration: 0.09, type: 'triangle', volume: 0.15 });
+        playTone({ freq: 739.99, startOffset: 0.07, duration: 0.09, type: 'triangle', volume: 0.15 });
+        playTone({ freq: 880.0, startOffset: 0.14, duration: 0.1, type: 'triangle', volume: 0.16 });
+        playTone({ freq: 1174.66, startOffset: 0.21, duration: 0.28, type: 'sine', volume: 0.17 });
+        break;
+
+      case 'encouraging':
+        playTone({ freq: 261.63, startOffset: 0, duration: 0.16, type: 'sine', volume: 0.12 });
+        playTone({ freq: 329.63, startOffset: 0.11, duration: 0.16, type: 'sine', volume: 0.12 });
+        playTone({ freq: 392.0, startOffset: 0.22, duration: 0.18, type: 'sine', volume: 0.13 });
+        playTone({ freq: 493.88, startOffset: 0.33, duration: 0.3, type: 'sine', volume: 0.13 });
+        break;
+
+      case 'supercharged':
+        playTone({ freq: 330, endFreq: 880, startOffset: 0, duration: 0.24, type: 'sawtooth', volume: 0.08 });
+        playTone({ freq: 659.25, startOffset: 0.22, duration: 0.34, type: 'triangle', volume: 0.13 });
+        playTone({ freq: 830.61, startOffset: 0.22, duration: 0.34, type: 'sine', volume: 0.12 });
+        playTone({ freq: 987.77, startOffset: 0.22, duration: 0.34, type: 'sine', volume: 0.11 });
+        playTone({ freq: 1318.51, startOffset: 0.24, duration: 0.38, type: 'triangle', volume: 0.14 });
+        break;
+
+      case 'unit_complete':
+        [
+          { freq: 523.25, offset: 0, dur: 0.11 },
+          { freq: 659.25, offset: 0.09, dur: 0.11 },
+          { freq: 783.99, offset: 0.18, dur: 0.11 },
+          { freq: 880.0, offset: 0.27, dur: 0.11 },
+          { freq: 1046.5, offset: 0.36, dur: 0.4 },
+        ].forEach((n) =>
+          playTone({ freq: n.freq, startOffset: n.offset, duration: n.dur, type: 'triangle', volume: 0.15 })
+        );
+        playTone({ freq: 523.25, startOffset: 0.36, duration: 0.4, type: 'sine', volume: 0.1 });
+        playTone({ freq: 783.99, startOffset: 0.36, duration: 0.4, type: 'sine', volume: 0.1 });
+        break;
+
+      case 'course_complete':
+        [
+          { freq: 523.25, offset: 0, dur: 0.1 },
+          { freq: 659.25, offset: 0.08, dur: 0.1 },
+          { freq: 783.99, offset: 0.16, dur: 0.1 },
+          { freq: 1046.5, offset: 0.24, dur: 0.12 },
+          { freq: 783.99, offset: 0.35, dur: 0.1 },
+          { freq: 1046.5, offset: 0.44, dur: 0.48 },
+        ].forEach((n) =>
+          playTone({ freq: n.freq, startOffset: n.offset, duration: n.dur, type: 'triangle', volume: 0.15 })
+        );
+        playTone({ freq: 523.25, startOffset: 0.44, duration: 0.48, type: 'sine', volume: 0.11 });
+        playTone({ freq: 659.25, startOffset: 0.44, duration: 0.48, type: 'sine', volume: 0.1 });
+        playTone({ freq: 783.99, startOffset: 0.44, duration: 0.48, type: 'sine', volume: 0.1 });
+        break;
+
+      default:
+        playLevelCompleteSound(muted);
+    }
+  } catch {
+    // Audio playback blocked or unsupported
+  }
+}

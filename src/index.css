@@ -143,3 +143,71 @@
 .animate-confetti-fall {
   animation: confetti-fall linear forwards;
 }
+
+@keyframes takeover-fade-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes takeover-spring-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.45) translateY(36px);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.07) translateY(-6px);
+  }
+  82% {
+    transform: scale(0.97) translateY(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes radial-rays-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes voltio-supercharge {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+  25% {
+    transform: translateY(-9px) scale(1.06);
+  }
+  50% {
+    transform: translateY(-3px) scale(1.02);
+  }
+  75% {
+    transform: translateY(-11px) scale(1.07);
+  }
+}
+
+.animate-takeover-fade {
+  animation: takeover-fade-in 0.22s ease-out forwards;
+}
+
+.animate-takeover-spring {
+  animation: takeover-spring-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-rays-spin {
+  animation: radial-rays-spin 18s linear infinite;
+}
+
+.animate-voltio-supercharge {
+  animation: voltio-supercharge 1.3s ease-in-out infinite;
+}

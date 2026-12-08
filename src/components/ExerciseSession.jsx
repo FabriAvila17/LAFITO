@@ -38,7 +38,7 @@ const STREAK_MESSAGES = [
 /**
  * Interactive exercise session for a level (4 exercises, 2 attempts with hint, unit validation, step-by-step solution).
  */
-export default function ExerciseSession({ level, muted, onExit, onComplete }) {
+export default function ExerciseSession({ level, muted, onExit, onComplete, onTriggerTakeover }) {
   const exercises = level.exercises;
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedOptionId, setSelectedOptionId] = useState(null);
@@ -57,6 +57,7 @@ export default function ExerciseSession({ level, muted, onExit, onComplete }) {
     correctCount: 0,
     errorCount: 0,
     currentStreak: 0,
+    consecutiveErrors: 0,
   });
 
   const exercise = exercises[currentIndex];
@@ -113,10 +114,22 @@ export default function ExerciseSession({ level, muted, onExit, onComplete }) {
           ...prev,
           correctCount: prev.correctCount + 1,
           currentStreak: nextStreak,
+          consecutiveErrors: 0,
         }));
         const pool = nextStreak >= 2 ? STREAK_MESSAGES : CORRECT_MESSAGES;
         setFeedbackText(pool[(currentIndex + nextStreak) % pool.length]);
         setPhase('correct');
+        if (nextStreak === 3 && onTriggerTakeover) {
+          onTriggerTakeover({
+            type: 'hyped',
+            mood: 'hyped',
+            badge: '¡RACHA ELÉCTRICA!',
+            title: '¡3 SEGUIDAS!',
+            subtitle: '¡Tu circuito está a máxima conductividad! Ni una resistencia te frena.',
+            buttonText: '¡A seguirle!',
+            showConfetti: false,
+          });
+        }
         return;
       }
 
@@ -131,10 +144,22 @@ export default function ExerciseSession({ level, muted, onExit, onComplete }) {
           ...prev,
           correctCount: prev.correctCount + 1,
           currentStreak: nextStreak,
+          consecutiveErrors: 0,
         }));
         const pool = nextStreak >= 2 ? STREAK_MESSAGES : CORRECT_MESSAGES;
         setFeedbackText(pool[(currentIndex + nextStreak) % pool.length]);
         setPhase('correct');
+        if (nextStreak === 3 && onTriggerTakeover) {
+          onTriggerTakeover({
+            type: 'hyped',
+            mood: 'hyped',
+            badge: '¡RACHA ELÉCTRICA!',
+            title: '¡3 SEGUIDAS!',
+            subtitle: '¡Tu circuito está a máxima conductividad! Ni una resistencia te frena.',
+            buttonText: '¡A seguirle!',
+            showConfetti: false,
+          });
+        }
       } else {
         handleIncorrectAttempt();
       }
@@ -145,11 +170,15 @@ export default function ExerciseSession({ level, muted, onExit, onComplete }) {
     playWrongSound(muted);
     triggerShake();
     const nextAttempts = attemptsUsed + 1;
+    const nextConsecutiveErrors = sessionStats.consecutiveErrors + 1;
+    const shouldRescue = nextAttempts >= 2 || nextConsecutiveErrors >= 2;
+
     setAttemptsUsed(nextAttempts);
     setSessionStats((prev) => ({
       ...prev,
       errorCount: prev.errorCount + 1,
       currentStreak: 0,
+      consecutiveErrors: shouldRescue ? 0 : nextConsecutiveErrors,
     }));
 
     if (nextAttempts < 2) {
@@ -162,6 +191,19 @@ export default function ExerciseSession({ level, muted, onExit, onComplete }) {
         `¡Buen intento! La respuesta correcta es ${getCorrectDisplay(exercise)}. Revisa el procedimiento abajo:`
       );
       setPhase('revealed');
+    }
+
+    if (shouldRescue && onTriggerTakeover) {
+      onTriggerTakeover({
+        type: 'encouraging',
+        mood: 'encouraging',
+        badge: 'ÁNIMO DE VOLTIO',
+        title: '¡Sin cortocircuito!',
+        subtitle:
+          'Hasta a Tesla se le quemaba un fusible. Respira, revisa el truco y seguimos con todo.',
+        buttonText: '¡Vamos por el siguiente!',
+        showConfetti: false,
+      });
     }
   };
 
