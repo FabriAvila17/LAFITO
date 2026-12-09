@@ -135,6 +135,15 @@ export function validateNumericAnswer(rawInput, selectedUnit, exercise) {
 
   const inlineUnitToken = match[2];
   const effectiveUnitToken = inlineUnitToken || selectedUnit;
+
+  if (!effectiveUnitToken) {
+    return {
+      status: 'missing_unit',
+      feedbackMessage:
+        '¡Casi! Indica la unidad escribiéndola junto al número o eligiéndola en el menú de al lado.',
+    };
+  }
+
   const unitInfo = resolveUnit(effectiveUnitToken);
 
   if (!unitInfo) {

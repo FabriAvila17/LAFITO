@@ -99,7 +99,7 @@ export const UNITS = [
             expectedBaseValue: 3,
             defaultUnit: 'A',
             displayAnswer: '3 A',
-            placeholder: 'Ej. 3',
+            placeholder: 'Ingresa el valor',
             prompt:
               'Por un conductor de cobre circula una carga eléctrica de Q = 24 C en un tiempo de t = 8 s. ¿Cuál es la intensidad de corriente eléctrica I?',
             diagram: {
@@ -145,7 +145,7 @@ export const UNITS = [
             expectedBaseValue: 5,
             defaultUnit: 'C',
             displayAnswer: '5 C',
-            placeholder: 'Ej. 5',
+            placeholder: 'Ingresa el valor',
             prompt:
               'Un LED indicador consume una corriente constante de I = 250 mA durante t = 20 s. ¿Cuánta carga eléctrica Q atraviesa el LED en ese tiempo?',
             diagram: {
@@ -222,7 +222,7 @@ export const UNITS = [
             expectedBaseValue: 3,
             defaultUnit: 'A',
             displayAnswer: '3 A',
-            placeholder: 'Ej. 3',
+            placeholder: 'Ingresa el valor',
             prompt:
               'Observa el circuito de un lazo simple con una fuente de V = 24 V y un resistor R = 8 Ω. ¿Cuál es la corriente I que circula por el circuito?',
             diagram: {
@@ -269,7 +269,7 @@ export const UNITS = [
             expectedBaseValue: 24,
             defaultUnit: 'W',
             displayAnswer: '24 W',
-            placeholder: 'Ej. 24',
+            placeholder: 'Ingresa el valor',
             prompt:
               'Una fuente de V = 12 V se conecta a un resistor R = 6 Ω. ¿Cuánta potencia eléctrica P disipa el resistor en forma de calor?',
             diagram: {
@@ -387,7 +387,7 @@ export const UNITS = [
             expectedBaseValue: 0.2,
             defaultUnit: 'A',
             displayAnswer: '0.2 A (o 200 mA)',
-            placeholder: 'Ej. 0.2',
+            placeholder: 'Ingresa el valor',
             prompt:
               'Tres resistores R₁ = 10 Ω, R₂ = 20 Ω y R₃ = 30 Ω están conectados en serie con una fuente de V = 12 V. Calcula la corriente total I del circuito.',
             diagram: {
@@ -436,7 +436,7 @@ export const UNITS = [
             expectedBaseValue: 9,
             defaultUnit: 'Ω',
             displayAnswer: '9 Ω',
-            placeholder: 'Ej. 9',
+            placeholder: 'Ingresa el valor',
             prompt:
               'En este circuito mixto, R₁ = 6 Ω está en serie con el paralelo de R₂ = 6 Ω y R₃ = 6 Ω. Calcula la resistencia equivalente total Req vista por la fuente.',
             diagram: {
@@ -539,7 +539,7 @@ export const UNITS = [
             expectedBaseValue: 5,
             defaultUnit: 'V',
             displayAnswer: '5 V',
-            placeholder: 'Ej. 5',
+            placeholder: 'Ingresa el valor',
             prompt:
               'Se tiene un divisor de voltaje con Vs = 20 V, resistencia superior R₁ = 30 Ω y resistencia inferior R₂ = 10 Ω. ¿Cuál es el voltaje de salida Vout sobre R₂?',
             diagram: {
@@ -589,7 +589,7 @@ export const UNITS = [
             expectedBaseValue: 4,
             defaultUnit: 'A',
             displayAnswer: '4 A',
-            placeholder: 'Ej. 4',
+            placeholder: 'Ingresa el valor',
             prompt:
               'Una corriente total de IT = 6 A llega a un divisor con R₁ = 4 Ω y R₂ = 8 Ω en paralelo. Calcula la corriente I₁ que circula por R₁.',
             diagram: {
@@ -703,7 +703,7 @@ export const UNITS = [
             expectedBaseValue: 5,
             defaultUnit: 'A',
             displayAnswer: '5 A',
-            placeholder: 'Ej. 5',
+            placeholder: 'Ingresa el valor',
             prompt:
               'Al nodo A entran las corrientes I₁ = 4 A e I₂ = 2.5 A, mientras que salen I₃ = 1.5 A e I₄. Aplicando LCK, ¿cuánto vale la corriente saliente I₄?',
             diagram: {
@@ -753,7 +753,7 @@ export const UNITS = [
             expectedBaseValue: 2,
             defaultUnit: 'A',
             displayAnswer: '2 A',
-            placeholder: 'Ej. 2',
+            placeholder: 'Ingresa el valor',
             prompt:
               'En esta malla hay dos fuentes enfrentadas: V₁ = 24 V (impulsa en sentido horario) y V₂ = 6 V (se opone), junto con R₁ = 3 Ω y R₂ = 6 Ω. Calcula la corriente I en sentido horario.',
             diagram: {
@@ -857,7 +857,7 @@ export const UNITS = [
             expectedBaseValue: 10,
             defaultUnit: 'V',
             displayAnswer: '10 V',
-            placeholder: 'Ej. 10',
+            placeholder: 'Ingresa el valor',
             prompt:
               'Por análisis nodal, el nodo VA se conecta a V₁ = 18 V mediante R₁ = 6 Ω, a tierra (0 V) mediante R₂ = 6 Ω, y a V₂ = 12 V mediante R₃ = 6 Ω. Calcula el voltaje del nodo VA.',
             diagram: {
@@ -908,7 +908,7 @@ export const UNITS = [
             expectedBaseValue: 2,
             defaultUnit: 'A',
             displayAnswer: '2 A',
-            placeholder: 'Ej. 2',
+            placeholder: 'Ingresa el valor',
             prompt:
               'En esta red de dos mallas horarias (I₁ e I₂), V₁ = 16 V, R₁ = 2 Ω, la resistencia central compartida es R₃ = 4 Ω, y R₂ = 4 Ω en la malla 2. Calcula la corriente de malla I₂.',
             diagram: {

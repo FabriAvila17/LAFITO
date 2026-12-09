@@ -43,9 +43,7 @@ export default function ExerciseSession({ level, muted, onExit, onComplete, onTr
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedOptionId, setSelectedOptionId] = useState(null);
   const [numericInput, setNumericInput] = useState('');
-  const [selectedUnit, setSelectedUnit] = useState(
-    exercises[0]?.defaultUnit || 'V'
-  );
+  const [selectedUnit, setSelectedUnit] = useState('');
   const [attemptsUsed, setAttemptsUsed] = useState(0);
   // phase: 'answering' | 'unit-warning' | 'hint-retry' | 'correct' | 'revealed'
   const [phase, setPhase] = useState('answering');
@@ -77,7 +75,7 @@ export default function ExerciseSession({ level, muted, onExit, onComplete, onTr
     setCurrentIndex(nextIndex);
     setSelectedOptionId(null);
     setNumericInput('');
-    setSelectedUnit(nextEx?.defaultUnit || 'V');
+    setSelectedUnit('');
     setAttemptsUsed(0);
     setPhase('answering');
     setFeedbackText('');
@@ -90,7 +88,11 @@ export default function ExerciseSession({ level, muted, onExit, onComplete, onTr
     if (isNumeric) {
       const result = validateNumericAnswer(numericInput, selectedUnit, exercise);
 
-      if (result.status === 'invalid_input' || result.status === 'invalid_unit') {
+      if (
+        result.status === 'invalid_input' ||
+        result.status === 'invalid_unit' ||
+        result.status === 'missing_unit'
+      ) {
         playHintSound(muted);
         setFeedbackText(result.feedbackMessage);
         setPhase('unit-warning');
@@ -332,7 +334,7 @@ export default function ExerciseSession({ level, muted, onExit, onComplete, onTr
                     }
                   }}
                   disabled={phase === 'correct' || phase === 'revealed' || phase === 'hint-retry'}
-                  placeholder={exercise.placeholder || 'Escribe tu resultado...'}
+                  placeholder={exercise.placeholder || 'Ingresa el valor'}
                   aria-label="Respuesta numérica"
                   className="flex-1 rounded-2xl border-2 border-slate-300 bg-slate-50 px-4 py-3.5 text-lg font-black text-slate-900 outline-none transition focus:border-[#1CB0F6] focus:bg-white disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:focus:bg-slate-800"
                 />
@@ -350,6 +352,7 @@ export default function ExerciseSession({ level, muted, onExit, onComplete, onTr
                   aria-label="Unidad de medida"
                   className="rounded-2xl border-2 border-slate-300 bg-white px-4 py-3.5 text-base font-black text-slate-800 outline-none transition focus:border-[#1CB0F6] disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 sm:w-32"
                 >
+                  <option value="">Unidad</option>
                   {unitOptions.map((u) => (
                     <option key={u} value={u}>
                       {u}
@@ -358,8 +361,9 @@ export default function ExerciseSession({ level, muted, onExit, onComplete, onTr
                 </select>
               </div>
               <p className="text-xs font-bold text-slate-400">
-                Puedes escribir la unidad junto al número (ej. <code className="text-slate-600">200 mA</code> o{' '}
-                <code className="text-slate-600">0,2</code>) o seleccionarla al lado.
+                Puedes escribir la unidad junto al número (ej.{' '}
+                <code className="text-slate-600 dark:text-slate-300">15 mA</code> o{' '}
+                <code className="text-slate-600 dark:text-slate-300">0.5</code>) o seleccionarla al lado.
               </p>
             </div>
           ) : (
